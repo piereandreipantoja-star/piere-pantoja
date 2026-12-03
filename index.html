@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <meta name="description" content="Travel portfolio: destinations, photos, and contact.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232B50F0'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>P</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to travel</a>
+
+  <header class="top">
+    <a class="brand" href="#top" data-bind="name">Piere Pantoja</a>
+    <nav aria-label="Main">
+      <a href="#work">Travel</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <h1 class="hero-title" data-bind="name">Piere Pantoja</h1>
+        </div>
+        <div class="portrait-frame">
+          <img id="profile-image" class="profile-image" alt="" hidden>
+          <div id="portrait-placeholder" class="portrait-placeholder" role="img" aria-label="Profile photo placeholder">
+            <span class="portrait-silhouette" aria-hidden="true"></span>
+            <strong>Your photo</strong>
+            <span>Set profileImage in js/config.js</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="work" aria-labelledby="work-h">
+      <h2 id="work-h">My Latest Travels</h2>
+      <ol class="projects" id="projects" aria-live="polite">
+        <li class="empty">Loading travels…</li>
+      </ol>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-h">
+      <h2 id="about-h">About Me</h2>
+      <div class="about-body">
+        <p data-bind="bio">Traveling is one of the things I enjoy because I get to visit new places, see beautiful views, and try new things. Every trip gives me a chance to experience something different and learn more about the places I visit.
+
+For me, traveling is not just about going to different places. It's also about enjoying the moment, taking pictures, spending time with the people around me, and making memories that I can look back on.
+
+Through this website, I want to share my travel experiences, photos, and the different places I have visited. I hope to explore more countries, discover new places, and create more memories along the way.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact Me</h2>
+      <div class="contact-body">
+        <p>Have a question or want to share something? Feel free to reach out! I'd love to hear from you and connect with people who enjoy traveling and discovering new places.</p>
+        <form id="contact-form" novalidate>
+          <label>Name
+            <input name="name" type="text" autocomplete="name" required maxlength="100">
+          </label>
+          <label>Email
+            <input name="email" type="email" autocomplete="email" required maxlength="200">
+          </label>
+          <label>Message
+            <textarea name="message" rows="5" required minlength="10" maxlength="2000"></textarea>
+          </label>
+          <label class="hp" aria-hidden="true">Leave empty
+            <input name="website" type="text" tabindex="-1" autocomplete="off">
+          </label>
+          <button type="submit">Send message</button>
+          <p id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> <span data-bind="name">Piere Pantoja</span></span>
+    <span class="links" id="social"></span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

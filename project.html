@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project details, screenshots, and technologies.">
+  <title>Project details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#project-content">Skip to project details</a>
+  <header class="top">
+    <a class="brand" href="index.html#top" data-bind="name">Piere Pantoja</a>
+    <nav aria-label="Main">
+      <a href="index.html#work">Travel</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="detail-main">
+    <a class="detail-back" href="index.html#work">← Back to all travels</a>
+    <p id="project-status" role="status">Loading project…</p>
+    <article id="project-content" hidden>
+      <header class="detail-hero">
+        <p class="detail-eyebrow" id="project-year"></p>
+        <h1 class="detail-title" id="project-title"></h1>
+        <p class="detail-summary" id="project-summary"></p>
+        <div class="detail-links" id="project-links"></div>
+      </header>
+
+      <section class="project-gallery" aria-labelledby="gallery-heading">
+        <div class="gallery-heading">
+          <h2 id="gallery-heading">Project Gallery</h2>
+          <span id="gallery-count" aria-live="polite"></span>
+        </div>
+        <div class="gallery-stage">
+          <img id="gallery-image" alt="">
+          <p id="gallery-empty">No project photos have been added yet.</p>
+        </div>
+        <div class="gallery-navigation" id="gallery-navigation" hidden>
+          <button type="button" id="gallery-previous" aria-label="Previous photo">← Previous</button>
+          <button type="button" id="gallery-next" aria-label="Next photo">Next →</button>
+        </div>
+        <div class="gallery-copy" aria-live="polite" aria-atomic="true">
+          <h3 id="gallery-photo-title"></h3>
+          <p id="gallery-photo-description"></p>
+          <p id="gallery-photo-meta"></p>
+        </div>
+        <div class="gallery-thumbnails" id="gallery-thumbnails" aria-label="Choose a project photo"></div>
+      </section>
+
+      <section class="detail-section" aria-labelledby="overview-heading">
+        <h2 id="overview-heading">Project overview</h2>
+        <p id="project-description"></p>
+      </section>
+      <section class="detail-section" id="objectives-section" aria-labelledby="objectives-heading" hidden>
+        <h2 id="objectives-heading">Objectives &amp; purpose</h2>
+        <p id="project-objectives"></p>
+      </section>
+      <section class="detail-section" id="problems-section" aria-labelledby="problems-heading" hidden>
+        <h2 id="problems-heading">Problems solved</h2>
+        <p id="project-problems"></p>
+      </section>
+      <section class="detail-section" id="features-section" aria-labelledby="features-heading" hidden>
+        <h2 id="features-heading">Key features</h2>
+        <ul class="detail-features" id="project-features"></ul>
+      </section>
+      <section class="detail-section" id="technologies-section" aria-labelledby="technologies-heading" hidden>
+        <h2 id="technologies-heading">Technologies &amp; tools</h2>
+        <ul class="tech" id="project-tech"></ul>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> <span data-bind="name">Portfolio</span></span>
+    <a href="index.html#work">All projects</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/project.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>
