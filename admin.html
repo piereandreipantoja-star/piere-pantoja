@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    main { padding-bottom: 3rem; }
+    .panel { display: block; border-top: 1px solid var(--line); padding: 2rem 0; }
+    .panel h2 { margin-bottom: 1rem; }
+    .row { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: .9rem 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    .row small { color: var(--muted); display: block; }
+    .row .btns { display: flex; gap: .5rem; }
+    button.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); padding: .4rem .9rem; }
+    button.danger { color: #c8372d; }
+    .msg { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .msg p { margin: .4rem 0 0; white-space: pre-wrap; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+    #login-view, #app-view { display: none; }
+    .show { display: block !important; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="Back to site">←</a>
+    <button class="ghost" id="logout" hidden>Log out</button>
+  </header>
+
+  <main>
+    <div id="login-view">
+      <h1 style="font:800 2.5rem var(--display);margin:2rem 0 1rem">Admin login</h1>
+      <form id="login-form">
+        <label>Email <input id="email" type="email" autocomplete="username" required></label>
+        <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Log in</button>
+        <p id="login-status" role="status"></p>
+      </form>
+    </div>
+
+    <div id="app-view">
+      <div class="panel">
+        <h2 id="form-title">Add project</h2>
+        <form id="project-form">
+          <input type="hidden" id="p-id">
+          <label>Title <input id="p-title" required maxlength="120"></label>
+          <label>Summary <textarea id="p-summary" rows="3" maxlength="400"></textarea></label>
+          <div class="grid2">
+            <label>Tech (comma separated) <input id="p-tech" placeholder="HTML, CSS, Supabase"></label>
+            <label>Year <input id="p-year" type="number" min="2000" max="2100"></label>
+            <label>Live URL <input id="p-live" type="url" placeholder="https://"></label>
+            <label>Repository URL <input id="p-repo" type="url" placeholder="https://github.com/…"></label>
+          </div>
+          <label>Project image <input id="p-image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <p id="p-image-note" style="margin:0;color:var(--muted);font-size:.9rem">PNG, JPG or WebP, up to 3 MB. Wide screenshots (16:10) look best.</p>
+          <input type="hidden" id="p-image-url">
+          <label>Sort order (lower shows first) <input id="p-sort" type="number" value="0"></label>
+          <div style="display:flex;gap:.75rem">
+            <button type="submit" id="p-save">Save project</button>
+            <button type="button" class="ghost" id="p-cancel" hidden>Cancel edit</button>
+          </div>
+          <p id="p-status" role="status"></p>
+        </form>
+      </div>
+
+      <div class="panel"><h2>Projects</h2><div id="p-list"></div></div>
+      <div class="panel"><h2>Messages</h2><div id="m-list"></div></div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
