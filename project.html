@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Project details, screenshots, and technologies.">
   <title>Project details</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=khand@400,500,600,700&f[]=array@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -38,7 +37,7 @@
           <span id="gallery-count" aria-live="polite"></span>
         </div>
         <div class="gallery-stage">
-          <img id="gallery-image" alt="">
+          <img id="gallery-image" alt="" role="button" tabindex="0" aria-label="Open full-screen image viewer" aria-haspopup="dialog" aria-expanded="false">
           <p id="gallery-empty">No project photos have been added yet.</p>
         </div>
         <div class="gallery-navigation" id="gallery-navigation" hidden>
@@ -75,6 +74,16 @@
       </section>
     </article>
   </main>
+
+  <dialog id="gallery-lightbox" class="gallery-lightbox" aria-label="Full-screen photo viewer">
+    <button id="gallery-lightbox-close" class="ghost gallery-lightbox__close" type="button" aria-label="Close image viewer">Close</button>
+    <button id="gallery-lightbox-previous" class="ghost gallery-lightbox__previous" type="button" aria-label="Previous photo">← Previous</button>
+    <figure>
+      <img id="gallery-lightbox-image" alt="">
+      <figcaption id="gallery-lightbox-caption"></figcaption>
+    </figure>
+    <button id="gallery-lightbox-next" class="ghost gallery-lightbox__next" type="button" aria-label="Next photo">Next →</button>
+  </dialog>
 
   <footer>
     <span>© <span id="year"></span> <span data-bind="name">Portfolio</span></span>

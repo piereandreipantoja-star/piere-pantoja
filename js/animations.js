@@ -1,6 +1,25 @@
 (() => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canObserve = "IntersectionObserver" in window;
+  const clickFeedbackTimers = new WeakMap();
+
+  document.addEventListener("click", event => {
+    if (!(event.target instanceof Element)) return;
+    const control = event.target.closest("a, button, input[type='button'], input[type='submit'], [role='button']");
+    if (!control || control.disabled || control.getAttribute("aria-disabled") === "true") return;
+
+    const previousTimer = clickFeedbackTimers.get(control);
+    if (previousTimer) window.clearTimeout(previousTimer);
+    control.classList.remove("click-fade");
+    window.requestAnimationFrame(() => {
+      control.classList.add("click-fade");
+      const timer = window.setTimeout(() => {
+        control.classList.remove("click-fade");
+        clickFeedbackTimers.delete(control);
+      }, 420);
+      clickFeedbackTimers.set(control, timer);
+    });
+  });
 
   if (!reducedMotion) {
     let ambientFrame = 0;
@@ -26,11 +45,9 @@
     document.documentElement.classList.add("motion-enabled");
     const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
+        entry.target.classList.toggle("is-visible", entry.isIntersecting);
       });
-    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0.05, rootMargin: "-6% 0px -6% 0px" });
 
     const reveal = element => {
       if (element.classList.contains("reveal")) return;
@@ -39,7 +56,7 @@
     };
 
     document.querySelectorAll(
-      ".top, .hero, .work > h2, .about > h2, .about-body, .contact > h2, .contact-body > p, .contact-body form, .detail-hero, .project-gallery, .detail-section, #login-view, #app-view .panel, footer"
+      ".top, .hero, .work > h2, .about > h2, .about-body, .contact > h2, .contact-body > p, .contact-body form, .detail-main > .detail-back, .detail-hero, .project-gallery, .gallery-stage, .gallery-copy, .gallery-thumbnails, .detail-section, #login-view, #app-view .panel, footer"
     ).forEach(reveal);
 
     const projects = document.getElementById("projects");

@@ -28,7 +28,14 @@
   document.getElementById("year").textContent = new Date().getFullYear();
 
   const social = document.getElementById("social");
-  cfg.social.forEach(s => { const a = document.createElement("a"); a.href = s.url; a.textContent = s.label; a.rel = "noopener"; social.appendChild(a); });
+  cfg.social.forEach(s => {
+    const a = document.createElement("a");
+    a.href = s.url;
+    a.textContent = s.label;
+    if (s.target) a.target = s.target;
+    a.rel = "noopener noreferrer";
+    social.appendChild(a);
+  });
 
   // ---------- projects ----------
   const sample = [

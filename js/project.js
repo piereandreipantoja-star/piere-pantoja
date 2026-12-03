@@ -121,26 +121,99 @@
     const photoCopy = document.querySelector(".gallery-copy");
     const previous = document.getElementById("gallery-previous");
     const next = document.getElementById("gallery-next");
+    const lightbox = document.getElementById("gallery-lightbox");
+    const lightboxImage = document.getElementById("gallery-lightbox-image");
+    const lightboxCaption = document.getElementById("gallery-lightbox-caption");
+    const lightboxClose = document.getElementById("gallery-lightbox-close");
+    const lightboxPrevious = document.getElementById("gallery-lightbox-previous");
+    const lightboxNext = document.getElementById("gallery-lightbox-next");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const imageTransitionTimers = new WeakMap();
     let activeIndex = 0;
+    let imageTransitionId = 0;
+    let lightboxCloseTimer = 0;
+
+    function transitionImage(target, photo, transitionId) {
+      const previousTimer = imageTransitionTimers.get(target);
+      if (previousTimer) window.clearTimeout(previousTimer);
+      target.classList.remove("is-changing");
+
+      const currentSource = target.getAttribute("src");
+      if (currentSource === photo.url) {
+        target.alt = photo.title;
+        target.classList.add("is-visible");
+        return;
+      }
+
+      const preload = new Image();
+      const showNextImage = () => {
+        if (transitionId !== imageTransitionId) return;
+        const delay = currentSource ? (reducedMotion ? 0 : 160) : 0;
+        if (currentSource) target.classList.add("is-changing");
+        const timer = window.setTimeout(() => {
+          if (transitionId !== imageTransitionId) return;
+          target.src = photo.url;
+          target.alt = photo.title;
+          window.requestAnimationFrame(() => {
+            target.classList.remove("is-changing");
+            target.classList.add("is-visible");
+          });
+          imageTransitionTimers.delete(target);
+        }, delay);
+        imageTransitionTimers.set(target, timer);
+      };
+
+      preload.onload = showNextImage;
+      preload.onerror = showNextImage;
+      preload.src = photo.url;
+    }
+
+    function closeLightbox() {
+      if (!lightbox.open) return;
+      lightbox.classList.remove("is-visible");
+      if (lightboxCloseTimer) window.clearTimeout(lightboxCloseTimer);
+      lightboxCloseTimer = window.setTimeout(() => {
+        lightboxCloseTimer = 0;
+        if (lightbox.open) lightbox.close();
+      }, reducedMotion ? 0 : 430);
+    }
+
+    function openLightbox() {
+      if (lightboxCloseTimer) window.clearTimeout(lightboxCloseTimer);
+      lightboxCloseTimer = 0;
+      if (!lightbox.open) lightbox.showModal();
+      const photo = images[activeIndex];
+      const transitionId = ++imageTransitionId;
+      image.setAttribute("aria-expanded", "true");
+      transitionImage(image, photo, transitionId);
+      transitionImage(lightboxImage, photo, transitionId);
+      lightboxCaption.textContent = photo.title;
+      lightboxCaption.classList.remove("gallery-update");
+      window.requestAnimationFrame(() => lightboxCaption.classList.add("gallery-update"));
+      window.requestAnimationFrame(() => lightbox.classList.add("is-visible"));
+    }
 
     function showImage(index) {
       activeIndex = index;
       const photo = images[activeIndex];
+      const transitionId = ++imageTransitionId;
       [photoTitle, photoDescription, photoMeta, count].forEach(element => {
         element.classList.remove("gallery-update");
         window.requestAnimationFrame(() => element.classList.add("gallery-update"));
       });
-      image.classList.add("is-changing");
-      image.onload = () => image.classList.remove("is-changing");
-      image.onerror = () => image.classList.remove("is-changing");
-      image.src = photo.url;
-      image.alt = photo.title;
+      transitionImage(image, photo, transitionId);
       photoTitle.textContent = photo.title;
       photoDescription.textContent = photo.description;
       const metadata = [photo.date, photo.location].filter(Boolean).join(" · ");
       photoMeta.textContent = metadata;
       photoMeta.hidden = !metadata;
       count.textContent = `${activeIndex + 1} / ${images.length}`;
+      lightboxCaption.textContent = photo.title;
+      if (lightbox.open) {
+        transitionImage(lightboxImage, photo, transitionId);
+        lightboxCaption.classList.remove("gallery-update");
+        window.requestAnimationFrame(() => lightboxCaption.classList.add("gallery-update"));
+      }
       thumbnails.querySelectorAll("button").forEach((button, buttonIndex) => {
         button.setAttribute("aria-current", String(buttonIndex === activeIndex));
       });
@@ -160,6 +233,8 @@
     empty.hidden = true;
     photoCopy.hidden = false;
     navigation.hidden = images.length < 2;
+    lightboxPrevious.hidden = images.length < 2;
+    lightboxNext.hidden = images.length < 2;
     thumbnails.replaceChildren(...images.map((photo, index) => {
       const button = document.createElement("button");
       button.type = "button";
@@ -176,6 +251,32 @@
 
     previous.onclick = () => showImage((activeIndex - 1 + images.length) % images.length);
     next.onclick = () => showImage((activeIndex + 1) % images.length);
+    lightboxPrevious.onclick = () => showImage((activeIndex - 1 + images.length) % images.length);
+    lightboxNext.onclick = () => showImage((activeIndex + 1) % images.length);
+    image.addEventListener("click", openLightbox);
+    image.addEventListener("keydown", event => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      openLightbox();
+    });
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    lightbox.addEventListener("cancel", event => {
+      event.preventDefault();
+      closeLightbox();
+    });
+    lightbox.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      closeLightbox();
+    });
+    lightbox.addEventListener("close", () => {
+      image.setAttribute("aria-expanded", "false");
+      lightbox.classList.remove("is-visible");
+      lightboxImage.classList.remove("is-visible", "is-changing");
+    });
     showImage(0);
   }
 
